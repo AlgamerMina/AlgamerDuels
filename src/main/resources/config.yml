@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────
+# EloSyncPlugin configuration
+# ─────────────────────────────────────────────
+
+# How often (in seconds) the plugin reads the DB and pushes to the website.
+sync:
+  interval-seconds: 60
+
+# The PhoenixDuelsLite database. PhoenixDuelsLite ships with SQLite by default
+# and optionally supports MySQL. Point this at whichever it uses.
+database:
+  type: mysql            # "mysql" or "sqlite"
+  host: localhost
+  port: 3306
+  name: phoenixduels
+  user: root
+  password: ''
+  # For SQLite: absolute path to the PhoenixDuelsLite .db file, e.g.
+  #   type: sqlite
+  #   path: 'plugins/PhoenixDuelsLite/data.db'
+  path: ''
+
+# The SQL query that returns one row per player.
+# Adjust table/column names to match YOUR PhoenixDuelsLite version.
+# Required output columns (aliases must match exactly):
+#   username, elo, wins, losses, win_streak
+# Optional columns: country, favorite_weapon
+query: >
+  SELECT
+    player_name AS username,
+    elo,
+    wins,
+    losses,
+    win_streak
+  FROM phoenixduels_stats
+
+# Where the plugin sends the data.
+website:
+  # Get this URL from your Base44 dashboard: Code → Functions → syncElo → endpoint.
+  endpoint: 'https://api.base44.com/PLACEHOLDER/apps/PLACEAPPID/functions/syncElo'
+  # Optional shared key. If you set ELO_SYNC_API_KEY on the website side,
+  # paste the same value here. Leave empty to skip.
+  api-key: ''

@@ -3,6 +3,7 @@ package com.elocrucible.sync;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -16,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
-public class SyncTask implements Runnable {
+public class SyncTask extends BukkitRunnable {
 
     private final JavaPlugin plugin;
     private final CommandSender sender; // null for scheduled runs

@@ -1,0 +1,16 @@
+name: EloSyncPlugin
+version: '${version}'
+main: com.elocrucible.sync.EloSyncPlugin
+api-version: '1.21'
+author: EloCrucible
+description: Reads Elo from the PhoenixDuelsLite database and pushes it to the EloCrucible website.
+website: https://modrinth.com/plugin/phoenix-duels
+depend: [PhoenixDuelsLite]
+commands:
+  elosync:
+    description: Manually trigger an Elo sync or reload config.
+    usage: /elosync <sync|reload>
+    permission: elosync.admin
+permissions:
+  elosync.admin:
+    default: op

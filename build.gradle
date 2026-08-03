@@ -35,8 +35,14 @@ processResources {
 }
 
 shadowJar {
-    archiveClassifier = ''
+    // produce a separate artifact (e.g. build/libs/EloSyncPlugin-1.0.0-all.jar)
+    archiveClassifier.set('all')
+
+    // relocate bundled dependency packages
     relocate 'org.mariadb', 'com.elocrucible.lib.mariadb'
+
+    // optional safety for duplicate entries (uncomment if you see duplicate-entry errors)
+    // duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 build.dependsOn shadowJar
